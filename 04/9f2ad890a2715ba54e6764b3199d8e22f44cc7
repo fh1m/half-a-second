@@ -1,0 +1,20 @@
+README-2024.md
+  h_f1b9066eb9899c 1-52
+README.md
+  h_f1b9066eb9899c 5-6,9,13-15,43-63,83-84,89-92
+halfasecond/replay.py
+  h_f1b9066eb9899c 1-95
+requirements.txt
+  h_f1b9066eb9899c 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "049f2ad890a2715ba54e6764b3199d8e22f44cc7",
+  "prompts": {},
+  "humans": {
+    "h_f1b9066eb9899c": {
+      "author": "fh1m <fahim.2002.faisal@gmail.com>"
+    }
+  }
+}
