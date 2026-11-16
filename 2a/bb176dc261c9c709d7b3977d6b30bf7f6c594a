@@ -1,0 +1,24 @@
+.gitignore
+  h_f1b9066eb9899c 3-6
+README.md
+  h_f1b9066eb9899c 1-21,23-26,28,30-36,38,40-42,44,46-55,57-75,77
+halfasecond/run.py
+  h_f1b9066eb9899c 1-15,19-21,24-55,57-188
+origin/main.py
+  h_f1b9066eb9899c 8
+origin/requirements.txt
+  h_f1b9066eb9899c 1-77
+requirements.txt
+  h_f1b9066eb9899c 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2abb176dc261c9c709d7b3977d6b30bf7f6c594a",
+  "prompts": {},
+  "humans": {
+    "h_f1b9066eb9899c": {
+      "author": "fh1m <fahim.2002.faisal@gmail.com>"
+    }
+  }
+}
