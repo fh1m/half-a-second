@@ -62,6 +62,28 @@ Kalman filter over it.
 The simulation guessed 17 %. Reality said 19 %. A model close enough to be
 useful, wrong enough to stay humble.
 
+## The tracker, fixed
+
+[`halfasecond/live.py`](halfasecond/live.py) is the 2024 loop rebuilt with
+what the analysis says: filter first, then speak.
+
+- The box centre goes through a constant-velocity Kalman filter before anyone
+  says "left" or "right".
+- **"Still" is an answer.** Below 1/16 of the frame width per second, the verdict
+  is "still" instead of a coin flip.
+- A ghost circle shows where the filter expects the bottle **half a second from now**.
+- **Trackers drift; detectors don't.** YOLOv8 re-seeds the tracker every 5
+  frames. Without that, CSRT wandered off the bottle and spent the rest of the
+  2024 recording tracking my wall.
+
+![The fixed loop on the 2024 recording: bottle tracked, verdict "still"](assets/live_2024_rerun.png)
+
+Run on the 2024 recording, its verdict changes on **16 %** of moving frames,
+against 19 % for the 2024 narration. Better, and not done: every re-seed makes
+the box jump a little, and the filter reads each jump as motion. The next fix is
+to feed detections into the filter as measurements instead of resetting the
+tracker. That's in the issues, not the README.
+
 ## What I take from it
 
 - **Filtering is the cheap win.** Close in, the Kalman filter cuts the error by
@@ -82,6 +104,10 @@ python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m halfasecond.run      # ~5 s, the simulation, rewrites assets/*.png
 python -m halfasecond.replay   # ~15 s, the real 2024 recording
+
+pip install ultralytics       # for the live loop's detector (YOLOv8, CPU is fine)
+python -m halfasecond.live     # webcam
+python -m halfasecond.live --video clip.mp4 --headless --out annotated.mp4
 ```
 
 ## The original
