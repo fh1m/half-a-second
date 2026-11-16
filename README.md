@@ -2,14 +2,17 @@
 
 **Where will the bottle be half a second from now?**
 
+![March 2024: the tracker narrating a bottle](assets/original/demo-2024.gif)
+
 In March 2024 I pointed YOLOv7 and a CSRT tracker at a water bottle and had
 the webcam window narrate what it saw: *"Probably move to right with speed of
-412.07 px/s"*. It felt like prediction. It was subtraction: this frame's box
+98.41 px/s"*. It felt like prediction. It was subtraction: this frame's box
 centre minus the last one, divided by the time between them.
 
 Box centres jitter. So the narration jittered too, and so did any "prediction"
-built on it. This repo replays that problem with known ground truth and asks
-two honest questions: **how wrong was that, and how far ahead can anyone see?**
+built on it. This repo asks two honest questions: **how wrong was that, and
+how far ahead can anyone see?** It answers them twice: once in simulation,
+where the truth is known, and once on the actual 2024 recording.
 
 ![RMS prediction error against look-ahead time for three predictors](assets/error_vs_horizon.png)
 
@@ -37,9 +40,27 @@ will be *h* frames later:
 
 ![The true path with predictions made 167 ms and 500 ms early](assets/three_seconds.png)
 
-And the narration: the 2024 left/right verdict **flipped on 17 % of consecutive
-frames**. Roughly every sixth frame the window changed its mind about which way
-a steadily moving bottle was going.
+And the narration: in simulation the 2024 left/right verdict **flipped on 17 %
+of consecutive frames**. Roughly every sixth frame the window changed its mind
+about which way a steadily moving bottle was going.
+
+## The same question, asked of the real 2024 video
+
+The demo recording above draws CSRT's box in pure blue, and nothing else in
+my room is that blue. So the bottle's actual 2024 track can be read straight
+back off the pixels: 35 s at 30 Hz, box visible in 92 % of samples.
+[`halfasecond/replay.py`](halfasecond/replay.py) does that, then runs the same
+Kalman filter over it.
+
+![The real 2024 track, and the left/right verdict before and after filtering](assets/replay_2024.png)
+
+| on the real 2024 track | verdict flips between samples |
+|---|---:|
+| 2024: sign of the last difference | **19 %** |
+| Kalman + "still" below 40 px/s | **11 %** |
+
+The simulation guessed 17 %. Reality said 19 %. A model close enough to be
+useful, wrong enough to stay humble.
 
 ## What I take from it
 
@@ -59,13 +80,16 @@ a steadily moving bottle was going.
 ```bash
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-python -m halfasecond.run      # ~5 s, prints the table, rewrites assets/*.png
+python -m halfasecond.run      # ~5 s, the simulation, rewrites assets/*.png
+python -m halfasecond.replay   # ~15 s, the real 2024 recording
 ```
 
 ## The original
 
-`origin/` holds the 2024 webcam script with its own pinned `requirements.txt`.
-It needs the YOLOv7 repository and `yolov7.pt` placed next to it:
+`origin/` holds the 2024 webcam script with its own pinned `requirements.txt`,
+and [`README-2024.md`](README-2024.md) its README, with the screenshots
+"tested in different lighting conditions". It needs the YOLOv7 repository and
+`yolov7.pt` placed next to it:
 
 ```bash
 cd origin
