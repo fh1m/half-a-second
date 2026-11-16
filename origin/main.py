@@ -5,7 +5,7 @@ from PIL import ImageFont, ImageDraw, Image
 import numpy as np
 
 # Clearer font for label
-font_path = './assets/iosevka-regular.ttf'
+font_path = './iosevka-regular.ttf'
 font_size = 22
 font = ImageFont.truetype(font_path, font_size)
 

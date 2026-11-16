@@ -1,2 +1,6 @@
 # Ignore the python env the user will need to set it up
 env/
+.venv/
+__pycache__/
+origin/yolov7/
+origin/yolov7.pt
