@@ -1,0 +1,16 @@
+README.md
+  h_f1b9066eb9899c 65-86,107-110
+halfasecond/live.py
+  h_f1b9066eb9899c 1-154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "129a47f290b8aa399b12936a70078d21b01b5224",
+  "prompts": {},
+  "humans": {
+    "h_f1b9066eb9899c": {
+      "author": "fh1m <fahim.2002.faisal@gmail.com>"
+    }
+  }
+}
