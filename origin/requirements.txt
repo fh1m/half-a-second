@@ -1,6 +1,6 @@
 absl-py==2.1.0
 asttokens==2.4.1
-certifi==2024.2.2
+certifi==2026.10.18
 charset-normalizer==3.3.2
 contourpy==1.2.0
 cycler==0.12.1
