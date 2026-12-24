@@ -74,4 +74,4 @@ tzdata==2024.1
 ultralytics==8.1.29
 urllib3==2.2.1
 wcwidth==0.2.13
-Werkzeug==3.0.1
+Werkzeug==3.1.9
