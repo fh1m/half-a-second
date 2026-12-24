@@ -125,3 +125,8 @@ pip install -r requirements.txt && python main.py
 ```
 
 Both used to be committed into this repo; they're upstream's to host.
+
+
+## Licence
+
+[MIT](LICENSE) for my code. YOLOv7 and YOLOv8 are other people's, under the GPL and the AGPL. If you ship something that uses them, their licences count.
